@@ -25,6 +25,8 @@
     // DOM elements
     // ===========================
     const HETISynSlider = document.getElementById("HETIS-yn");
+    const brightnessClockSlider = document.getElementById("brightness-clock");
+    const brightnessClockValue = document.getElementById("brightness-clock-value");
 
     const scrollOptions = document.getElementById("scroll-options");
     const scrollText = document.getElementById("scroll-text");
@@ -273,7 +275,8 @@
         if (effectData) effectData.hetisyn = yn;
         wsSendText(`hetisyn:${yn}`);
     });
-
+    attachSlider(brightnessClockSlider, brightnessClockValue, "clkbright");
+    
     // Alleen wanneer op start gedrukt wordt en niet bij iedere letter.
     //scrollText.addEventListener("input", () => {
     //    if (effectData) effectData.scrtext = scrollText.value;
@@ -411,6 +414,8 @@
         // WORDCLOCK
         if (effect === "WORDCLOCK") {
             HETISynSlider.checked = (effectData.hetisyn === 1);
+            brightnessClockSlider.value = effectData.clkbright;
+            brightnessClockValue.textContent = brightnessClockSlider.value;
         }
 
         // SCROLLMESSAGE
@@ -579,6 +584,7 @@
 
         if (effect === "WORDCLOCK") {
             payload.hetisyn = HETISynSlider.checked ? 1 : -1;
+            payload.clkbright = parseInt(brightnessClockSlider.value, 10);
         }
         if (effect === "SCROLLMESSAGE") {
             payload.scrtext = scrollText.value;
